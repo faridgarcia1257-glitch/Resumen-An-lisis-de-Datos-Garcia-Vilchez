@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Análisis de Datos: de los datos crudos a la decisión</title>
+<meta name="claude:search" content="Página de resumen del curso Análisis de Datos de la UTP. Sintetiza las cuatro unidades: fundamentos de Python, NumPy y Pandas, visualización con Matplotlib y Seaborn, y dashboards en Looker Studio. Diseño claro con secciones por unidad, fragmentos de código y una conclusión personal.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Newsreader:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef2f6;--surface:#fff;--ink:#13233f;--muted:#4b5a73;--line:#cfd8e3;--c1:#0b7a75;--c2:#b4541a;--c3:#5a45c4;--c4:#a3225f;--code:#13233f;--codetx:#e7eefb;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1626;--surface:#17233a;--ink:#e8eefb;--muted:#a5b3cc;--line:#2c3b58;--c1:#4fd1c5;--c2:#f0a066;--c3:#a99bff;--c4:#ff8fbf;--code:#0a1120;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1626;--surface:#17233a;--ink:#e8eefb;--muted:#a5b3cc;--line:#2c3b58;--c1:#4fd1c5;--c2:#f0a066;--c3:#a99bff;--c4:#ff8fbf;--code:#0a1120;color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.06rem/1.7 "Newsreader",Georgia,serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+h1,h2,h3,nav,.tag{font-family:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--c1);outline-offset:2px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:.25rem;overflow-x:auto;padding:.5rem 1rem}
+nav a{white-space:nowrap;text-decoration:none;font-weight:500;font-size:.95rem;padding:.4rem .8rem;border-radius:999px;color:var(--muted)}
+nav a:hover{background:var(--surface);color:var(--ink)}
+.wrap{max-width:60rem;margin:0 auto;padding:0 1.25rem}
+header.hero{padding:4rem 0 2.5rem}
+.hero small{font-family:"Bricolage Grotesque",sans-serif;color:var(--muted);font-size:.95rem}
+h1{font-size:clamp(2.3rem,7vw,4.6rem);line-height:1.02;letter-spacing:-.03em;font-weight:800;margin:.6rem 0 1rem;max-width:14ch}
+.lead{font-size:1.25rem;max-width:40rem;color:var(--muted);margin:0 0 2.2rem}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;list-style:none;padding:0;margin:0}
+.flow li{position:relative;padding:.9rem 1rem 1rem;background:var(--surface);border-top:6px solid var(--c);font-family:"Bricolage Grotesque",sans-serif;font-weight:700;line-height:1.25}
+.flow li span{display:block;font:400 .9rem/1.4 "Newsreader",serif;color:var(--muted);margin-top:.3rem}
+.flow a{text-decoration:none}
+.u{--c:var(--c1);padding:3.5rem 0 1rem}
+.u:nth-of-type(2){--c:var(--c2)}.u:nth-of-type(3){--c:var(--c3)}.u:nth-of-type(4){--c:var(--c4)}
+.u h2{font-size:clamp(1.7rem,4vw,2.5rem);letter-spacing:-.02em;margin:0 0 .3rem;border-left:8px solid var(--c);padding-left:1rem;line-height:1.1}
+.u .tag{color:var(--c);font-weight:700;margin:0 0 1.2rem 1.5rem;font-size:1rem}
+.u>p.intro{max-width:44rem;margin:0 0 1.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem}
+.card{background:var(--surface);padding:1.1rem 1.2rem;border:1px solid var(--line);border-top:4px solid var(--c)}
+.card h3{margin:0 0 .4rem;font-size:1.1rem}
+.card p,.card ul{margin:0;font-size:1rem}
+.card ul{padding-left:1.1rem}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88em;background:color-mix(in srgb,var(--c) 14%,transparent);padding:.05em .35em;border-radius:3px}
+pre{background:var(--code);color:var(--codetx);padding:1rem 1.2rem;overflow-x:auto;margin:1.2rem 0 0;font:.9rem/1.55 ui-monospace,Menlo,Consolas,monospace;border-left:6px solid var(--c)}
+.table{overflow-x:auto;margin-top:1.2rem}
+table{border-collapse:collapse;width:100%;min-width:30rem;background:var(--surface);font-size:.98rem}
+th,td{text-align:left;padding:.55rem .8rem;border-bottom:1px solid var(--line)}
+th{font-family:"Bricolage Grotesque",sans-serif;font-weight:700}
+.bars{display:flex;align-items:flex-end;gap:.6rem;height:9rem;margin-top:1.2rem;padding:1rem;background:var(--surface);border:1px solid var(--line)}
+.bars div{flex:1;background:var(--c);display:flex;align-items:flex-end;justify-content:center;color:#fff;font:700 .8rem "Bricolage Grotesque",sans-serif;padding-bottom:.2rem;min-width:0}
+.cap{font-size:.92rem;color:var(--muted);margin:.4rem 0 0}
+.concl{margin:4rem 0 3rem;background:var(--ink);color:var(--bg);padding:2rem clamp(1.2rem,4vw,2.5rem)}
+.concl h2{margin:0 0 .8rem;font-size:1.8rem}
+.concl p{margin:0;max-width:44rem;font-size:1.12rem}
+footer{padding:0 0 2rem;color:var(--muted);font-size:.92rem}
+@media (max-width:700px){.flow{grid-template-columns:1fr 1fr}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav aria-label="Unidades">
+<a href="#inicio">Inicio</a><a href="#unidad-1">Unidad 1</a><a href="#unidad-2">Unidad 2</a><a href="#unidad-3">Unidad 3</a><a href="#unidad-4">Unidad 4</a><a href="#conclusion">Conclusión</a>
+</nav>
+
+<div class="wrap" id="inicio">
+<header class="hero">
+<small>Universidad Tecnológica del Perú · Análisis de Datos · 2026</small>
+<h1>De los datos crudos a la decisión</h1>
+<p class="lead">Un curso en cuatro etapas: aprender Python, preparar los datos, mostrarlos en gráficos y compartirlos en un dashboard.</p>
+<ol class="flow">
+<li style="--c:var(--c1)"><a href="#unidad-1">Programar<span>Python y Google Colab</span></a></li>
+<li style="--c:var(--c2)"><a href="#unidad-2">Preparar<span>NumPy y Pandas</span></a></li>
+<li style="--c:var(--c3)"><a href="#unidad-3">Visualizar<span>Matplotlib y Seaborn</span></a></li>
+<li style="--c:var(--c4)"><a href="#unidad-4">Compartir<span>Looker Studio</span></a></li>
+</ol>
+</header>
+
+<section class="u" id="unidad-1" aria-labelledby="h1u">
+<h2 id="h1u">Unidad 1: Fundamentos de Python</h2>
+<p class="tag">Programar para analizar con rapidez y repetir el procedimiento</p>
+<p class="intro">Quienes trabajan en contabilidad y finanzas procesan mucha información. Python permite analizarla con método y repetir el proceso cuando haga falta. Se trabaja en <strong>Google Colab</strong>, gratuito y en la nube, y en <strong>JupyterLab</strong>, un entorno más completo basado en celdas de código y texto (notebooks).</p>
+<div class="grid">
+<div class="card"><h3>Datos, información, conocimiento</h3><p>Los datos son piezas sueltas sin interpretar. Al ordenarlos y darles significado se vuelven información. El conocimiento aparece cuando una persona la comprende.</p></div>
+<div class="card"><h3>Entrada y salida</h3><p><code>print</code> muestra datos en pantalla. <code>input()</code> siempre devuelve texto, por eso se convierte con <code>int()</code> o <code>float()</code>. También son útiles <code>len</code>, <code>type</code> y <code>str</code>.</p></div>
+<div class="card"><h3>Variables y tipos</h3><p>Una variable guarda un valor en memoria. Los tipos básicos son <code>int</code>, <code>float</code>, <code>str</code>, <code>bool</code> y listas. Se recomienda <code>snake_case</code> y no usar palabras reservadas.</p></div>
+<div class="card"><h3>Operadores</h3><p>Aritméticos (<code>+ - * / // % **</code>), de comparación (<code>== != &gt;</code>) y lógicos (<code>and or not</code>). Los comentarios empiezan con <code>#</code>.</p></div>
+<div class="card"><h3>Decisiones y repeticiones</h3><p><code>if</code>, <code>if-else</code> e <code>if-elif-else</code> eligen caminos. <code>for</code> recorre listas o rangos. <code>while</code> repite hasta que la condición deja de cumplirse.</p></div>
+<div class="card"><h3>Funciones</h3><p>Se definen con <code>def</code>, llevan parámetros y <code>return</code>. Ordenan el código, facilitan el trabajo en equipo y ayudan a encontrar errores.</p></div>
+</div>
+<pre>def calcular_igv(monto, tasa=0.18):
+    return monto * tasa
+
+for venta in [100, 250, 480]:
+    if venta &gt; 200:
+        print(f"S/ {venta}: IGV = {calcular_igv(venta):.2f}")</pre>
+</section>
+
+<section class="u" id="unidad-2" aria-labelledby="h2u">
+<h2 id="h2u">Unidad 2: NumPy y Pandas</h2>
+<p class="tag">Cargar, depurar y transformar datos</p>
+<p class="intro"><strong>NumPy</strong> calcula con arrays, que ocupan menos memoria y permiten operaciones vectorizadas sin ciclos. <strong>Pandas</strong> trabaja con tablas: la <em>Series</em> es una columna con índice y el <em>DataFrame</em> es una tabla con filas y columnas etiquetadas. Se carga con <code>pd.read_csv()</code> o <code>pd.read_excel()</code> y se revisa con <code>head()</code>, <code>info()</code> y <code>describe()</code>.</p>
+<div class="table">
+<table>
+<thead><tr><th>Problema</th><th>Cómo se detecta</th><th>Cómo se resuelve</th></tr></thead>
+<tbody>
+<tr><td>Datos ausentes</td><td><code>isnull().sum()</code></td><td><code>dropna()</code> o <code>fillna()</code> con un valor, la media o la mediana</td></tr>
+<tr><td>Registros repetidos</td><td><code>duplicated()</code></td><td><code>drop_duplicates()</code>, para no contar dos veces una factura</td></tr>
+<tr><td>Valores atípicos</td><td>Estadísticas, diagramas de caja, rango intercuartílico</td><td>Decidir si son errores de digitación o hechos reales que se conservan</td></tr>
+</tbody>
+</table>
+</div>
+<div class="grid" style="margin-top:1.2rem">
+<div class="card"><h3>Filtrar</h3><p>Extrae las filas que cumplen una condición, por ejemplo ventas sobre cierto importe.</p></div>
+<div class="card"><h3>Agregar</h3><p><code>groupby()</code> con suma, media o conteo da totales por categoría, mes o cliente.</p></div>
+<div class="card"><h3>Crear columnas</h3><p>Cálculos nuevos a partir de columnas existentes, como el IGV o el margen de ganancia.</p></div>
+</div>
+<pre>import pandas as pd
+df = pd.read_csv("ventas.csv")
+df = df.drop_duplicates().dropna()
+df["igv"] = df["monto"] * 0.18
+print(df.groupby("categoria")["monto"].sum())</pre>
+</section>
+
+<section class="u" id="unidad-3" aria-labelledby="h3u">
+<h2 id="h3u">Unidad 3: Visualización de datos</h2>
+<p class="tag">Convertir tablas extensas en mensajes claros</p>
+<p class="intro">Un gráfico permite ver de inmediato tendencias, contrastes y casos inusuales. Es clave al presentar resultados a quienes toman decisiones.</p>
+<div class="grid">
+<div class="card"><h3>Matplotlib</h3><p>Cuatro pasos: preparar datos, elegir el gráfico, dar formato y mostrarlo con <code>plt.show()</code>.</p><ul><li>Líneas: una variable en el tiempo</li><li>Barras: comparar categorías</li><li>Histograma: distribución</li><li>Dispersión: relación entre dos variables</li><li>Torta: proporciones</li><li>Subplots: varios gráficos en una figura</li></ul></div>
+<div class="card"><h3>Seaborn</h3><p>Funciona sobre Matplotlib, se ve mejor con menos código y se combina con los DataFrames.</p><ul><li><code>barplot</code>, <code>countplot</code>, <code>histplot</code></li><li><code>boxplot</code>: identifica outliers</li><li><code>scatterplot</code>: dispersión</li><li><code>heatmap</code>: correlaciones</li></ul></div>
+<div class="card"><h3>Personalización</h3><p>Colores y paletas con criterio, título nítido, nombre y unidad en los ejes, etiquetas legibles, leyendas y tamaño de figura. Un buen gráfico tiene un mensaje evidente y sin elementos que distraigan.</p></div>
+</div>
+<div class="bars" role="img" aria-label="Ejemplo de gráfico de barras con ventas mensuales">
+<div style="height:35%">Ene</div><div style="height:50%">Feb</div><div style="height:42%">Mar</div><div style="height:70%">Abr</div><div style="height:88%">May</div><div style="height:100%">Jun</div>
+</div>
+<p class="cap">Ejemplo ilustrativo: ventas mensuales en un gráfico de barras.</p>
+<pre>import seaborn as sns
+import matplotlib.pyplot as plt
+sns.barplot(data=df, x="categoria", y="monto")
+plt.title("Ventas por categoría")
+plt.show()</pre>
+</section>
+
+<section class="u" id="unidad-4" aria-labelledby="h4u">
+<h2 id="h4u">Unidad 4: Looker Studio</h2>
+<p class="tag">Dashboards interactivos sin programar</p>
+<p class="intro">Google Looker Studio es gratuito, funciona en el navegador y permite crear informes y paneles con datos de varias fuentes. Se comparte con un enlace y la información se actualiza sola.</p>
+<div class="grid">
+<div class="card"><h3>Interfaz</h3><p>Panel de control con la lista de informes y fuentes. En el editor: barra de menús, barra de herramientas, lienzo y paneles laterales.</p></div>
+<div class="card"><h3>Fuentes de datos</h3><p>Conectores para hojas de Google, CSV, bases de datos y otros servicios. Los campos son <em>dimensiones</em> (agrupan) o <em>métricas</em> (se miden). Se pueden crear campos calculados, como utilidad o porcentaje.</p></div>
+<div class="card"><h3>Dashboard básico</h3><p>Primero la estructura: tarjetas con indicadores, tablas y gráficos. Luego el ajuste: orden de lectura, estilo uniforme y un gráfico por cada pregunta de la empresa.</p></div>
+<div class="card"><h3>Interactividad</h3><p>Menús desplegables, selectores de fechas y buscadores permiten explorar por periodo, categoría o cliente. Eso lo distingue de un informe estático.</p></div>
+</div>
+</section>
+
+<section class="concl" id="conclusion" aria-labelledby="hc">
+<h2 id="hc">Conclusión</h2>
+<p>Lo más valioso fue aprender a depurar y transformar datos con Pandas: la información real llega con huecos, repetidos y cifras extrañas, y <code style="background:rgba(255,255,255,.18)">groupby()</code> permite obtener totales confiables en poco tiempo. Elegir bien el gráfico con Matplotlib y Seaborn, y reunirlo todo en un dashboard de Looker Studio, permite explicar resultados con claridad y apoyar decisiones en los estudios y en el trabajo.</p>
+</section>
+<footer>Resumen basado en el trabajo de investigación del curso, profesor Jhon Edward Requejo Mejía.</footer>
+</div>
+</body>
+</html>
